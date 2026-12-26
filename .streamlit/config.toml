@@ -1,0 +1,57 @@
+# Tema dashboard "Mata Satelit": Kebun Klasifikasi (sama dengan dashboard Flask Modul 6), tosca, koral, mangga
+[server]
+# folder data mentah dan model besar tidak perlu dipantau perubahannya
+folderWatchBlacklist = ["data", "models", "outputs", ".venv", "notebooks"]
+maxUploadSize = 20
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2a9d8f"
+backgroundColor = "#fdf6e6"
+secondaryBackgroundColor = "#f2fbf8"
+textColor = "#1f3b4d"
+linkColor = "#1e7468"
+borderColor = "#1f3b4d"
+codeBackgroundColor = "#d4f1ec"
+font = "'Nunito':https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+# judul: Baloo 2 (bulat, ramah), isi: Nunito (mudah dibaca)
+headingFont = "'Baloo 2':https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 700, 700, 700]
+headingFontSizes = ["2.1rem", "1.6rem", "1.35rem", "1.18rem", "1.02rem", "0.92rem"]
+baseFontSize = 15
+metricValueFontSize = "2rem"
+metricValueFontWeight = 800
+baseRadius = "1rem"
+buttonRadius = "1rem"
+showWidgetBorder = true
+showSidebarBorder = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+chartCategoricalColors = ["#2a9d8f", "#ff7b6b", "#ffc857", "#8f7bea", "#5bb8e8", "#e85c4c"]
+redColor = "#e85c4c"
+redBackgroundColor = "#ffe1dc"
+greenColor = "#1e7468"
+greenBackgroundColor = "#d4f1ec"
+blueColor = "#1f6f9e"
+blueBackgroundColor = "#e2f3fc"
+orangeColor = "#b07c00"
+orangeBackgroundColor = "#fff1cc"
+yellowColor = "#9a7000"
+yellowBackgroundColor = "#fff1cc"
+violetColor = "#6b58c9"
+dataframeHeaderBackgroundColor = "#fff1cc"
+dataframeHeaderTextColor = "#1f3b4d"
+
+[theme.sidebar]
+backgroundColor = "#2a9d8f"
+secondaryBackgroundColor = "#1e7468"
+textColor = "#ffffff"
+linkColor = "#ffc857"
+primaryColor = "#ffc857"
+borderColor = "#1f3b4d"
+codeBackgroundColor = "#1e7468"
+codeTextColor = "#ffffff"
+paddingTop = "1rem"

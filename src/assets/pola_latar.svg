@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <!-- motif kawung samar + bintang kecil -->
+  <g opacity="0.16" fill="none" stroke="#2a9d8f" stroke-width="1.6">
+    <g transform="translate(45 45)">
+      <ellipse cx="0" cy="-11" rx="6.5" ry="10"/><ellipse cx="0" cy="11" rx="6.5" ry="10"/>
+      <ellipse cx="-11" cy="0" rx="10" ry="6.5"/><ellipse cx="11" cy="0" rx="10" ry="6.5"/>
+      <circle r="2" fill="#2a9d8f"/>
+    </g>
+    <g transform="translate(135 135)">
+      <ellipse cx="0" cy="-11" rx="6.5" ry="10"/><ellipse cx="0" cy="11" rx="6.5" ry="10"/>
+      <ellipse cx="-11" cy="0" rx="10" ry="6.5"/><ellipse cx="11" cy="0" rx="10" ry="6.5"/>
+      <circle r="2" fill="#2a9d8f"/>
+    </g>
+  </g>
+  <g opacity="0.28" fill="#ffc857" stroke="none">
+    <path d="M135 32l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z"/>
+    <path d="M40 128l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z"/>
+  </g>
+  <g opacity="0.22" fill="#ff7b6b">
+    <circle cx="95" cy="88" r="2.6"/><circle cx="160" cy="80" r="2"/><circle cx="12" cy="170" r="2"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+[project]
+name = "UAP"
+version = "0.1.0"
+description = "Klasifikasi citra satelit EuroSAT dengan CNN dan EfficientNetB0"
+authors = [
+    {name = "MarcelaSetiawan", email = "marcelaasetiawan@gmail.com"},
+]
+dependencies = ["tensorflow==2.21.0", "numpy>=2.5.5", "pandas>=3.1.2", "matplotlib>=3.11.2", "seaborn>=0.13.2", "pillow>=13.0.0", "scikit-learn>=1.10.0", "ipykernel>=7.4.0", "jinja2>=3.1.6", "streamlit>=1.68"]
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.scripts]
+start = "streamlit run src/app.py"

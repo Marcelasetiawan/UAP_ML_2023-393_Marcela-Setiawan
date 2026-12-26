@@ -1,0 +1,9 @@
+Lokasi : Grünheide (Mark), Brandenburg, Jerman (pabrik Tesla Gigafactory Berlin-Brandenburg)
+Pusat  : 52.398 LU, 13.790 BT
+Area   : 9,6 x 9,6 km, 960 x 960 piksel (10 m per piksel, sama dengan EuroSAT)
+Tahun  : 2019 (sebelum pembangunan, penebangan hutan mulai 2020) dan 2023 (sesudah)
+
+Sumber : Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH
+         (Contains modified Copernicus Sentinel data 2019 dan 2023)
+Lisensi: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)
+         Boleh dipakai untuk keperluan non-komersial seperti tugas kuliah, dengan mencantumkan sumber di atas.
