@@ -105,6 +105,19 @@ Citra satelit dipakai untuk memantau tata guna lahan: berapa luas hutan, lahan p
 | SeaLake | Laut / danau | 1.911 | 410 | 410 |
 | **Total** | | **18.711** | **4.010** | **4.010** |
 
+![Distribusi split per kelas](outputs/distribusi_split.png)
+
+Setiap kelas terbagi tepat 70/15/15 karena split memakai `stratify`. Daftar lengkap citra beserta bagiannya (train/val/test) disimpan di [`outputs/pembagian_data.csv`](outputs/pembagian_data.csv):
+
+```
+file,kelas,split
+AnnualCrop_1.jpg,AnnualCrop,train
+AnnualCrop_10.jpg,AnnualCrop,test
+...
+```
+
+Notebook juga menyalin citra ke folder `data/split/{train,val,test}/{kelas}/` dan membuat `data/EuroSAT_split.zip` (±93 MB). Keduanya tidak ikut di-upload ke GitHub karena ukurannya besar, tetapi bisa dibuat ulang dari `pembagian_data.csv` atau dengan menjalankan notebook.
+
 ```
 AnnualCrop            ████████████████████  3.000
 Forest                ████████████████████  3.000
@@ -436,13 +449,11 @@ Keempat model sudah ada di folder `models/` (`cnn_ori.keras`, `cnn_aug.keras`, `
 
 ### 4. Dataset (hanya jika ingin menjalankan notebook training)
 
-Dataset tidak ikut di-upload karena ukurannya besar (±95 MB zip, ±234 MB setelah diekstrak). Unduh `EuroSAT_RGB.zip` dari [Zenodo](https://zenodo.org/records/7711810), lalu letakkan di:
+Dataset tidak ikut di-upload karena ukurannya besar (±95 MB zip, ±234 MB setelah diekstrak). Notebook akan **mengunduh `EuroSAT_RGB.zip` dari [Zenodo](https://zenodo.org/records/7711810) secara otomatis** jika file belum ada, lalu mengekstraknya. Jika ingin mengunduh manual, letakkan file di:
 
 ```
 data/raw/EuroSAT_RGB.zip
 ```
-
-Notebook akan mengekstraknya otomatis.
 
 ---
 
@@ -477,6 +488,24 @@ Jalankan dari folder utama proyek (`UAP_ML_2023-393_Marcela-Setiawan`, agar tema
 | `notebooks/Olah_Copernicus_Sebelum_Sesudah.ipynb` | Mengolah unduhan Sentinel-2 (Copernicus) menjadi citra 10 m/piksel untuk Mesin Waktu Lahan |
 
 Di notebook utama, atur `LATIH_ULANG = False` agar notebook memuat model yang sudah dilatih (tanpa training ulang ±4,4 jam di CPU).
+
+#### Menjalankan di laptop atau Google Colab
+
+Notebook utama otomatis mendeteksi tempat ia dijalankan:
+
+| | Laptop (VS Code + PDM) | Google Colab |
+|---|---|---|
+| Folder proyek | folder repo ini (`..` dari `notebooks/`) | `My Drive/UAP` di Google Drive (di-*mount* otomatis) |
+| Dataset | `data/raw/EuroSAT_RGB/` | diekstrak ke `/content/EuroSAT_RGB` (lebih cepat) |
+| Model & outputs | `models/`, `outputs/` | `My Drive/UAP/models`, `My Drive/UAP/outputs` |
+| Hasil split | `data/split/` + `data/EuroSAT_split.zip` | `/content/split`, zip disimpan ke `My Drive/UAP/data/` |
+
+Langkah di Colab:
+1. Upload folder repo ke Google Drive sebagai `My Drive/UAP` (minimal `notebooks/`, `models/`, `outputs/`).
+2. Buka notebook dengan Colab, lalu pilih *Runtime → Change runtime type → GPU*.
+3. *Run all*, lalu izinkan akses Google Drive.
+
+Jika versi TensorFlow di Colab tidak dapat memuat model `.keras`, ubah `LATIH_ULANG = True` untuk melatih ulang dengan GPU Colab.
 
 ### Contoh kode prediksi
 
@@ -541,6 +570,8 @@ UAP_ML_2023-393_Marcela-Setiawan/
 │   ├── UAP_EuroSAT_Klasifikasi_Citra_Satelit.ipynb
 │   └── Olah_Copernicus_Sebelum_Sesudah.ipynb
 ├── outputs/                     # grafik, history training, tabel perbandingan, Grad-CAM
+│   ├── pembagian_data.csv       # daftar citra: train / val / test
+│   └── distribusi_split.png     # grafik jumlah & proporsi tiap kelas setelah split
 ├── scripts/
 │   └── olah_copernicus.py       # versi skrip dari notebook Copernicus
 ├── src/
