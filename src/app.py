@@ -1,4 +1,4 @@
-"""Mata Satelit: dashboard klasifikasi citra satelit EuroSAT (UAP Praktikum Machine Learning).
+"""TerraWatch: dashboard klasifikasi citra satelit EuroSAT (UAP Praktikum Machine Learning).
 
 Jalankan dari folder UAP:
     pdm run start
@@ -15,7 +15,7 @@ from utils.info import MODEL, MODEL_TERBAIK, metrik
 from utils.tampilan import ASET, pasang_gaya, persen, sidebar_brand, sidebar_kartu, sidebar_menu
 
 st.set_page_config(
-    page_title="Mata Satelit",
+    page_title="TerraWatch",
     page_icon=str(ASET / "favicon.png"),
     layout="wide",
     initial_sidebar_state=310,  # lebar sidebar (px)

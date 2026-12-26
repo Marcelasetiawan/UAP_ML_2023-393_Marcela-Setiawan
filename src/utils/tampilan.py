@@ -571,10 +571,10 @@ def sidebar_brand() -> None:
     st.html(
         f"""
 <div class="ms-brand">
-  <img src="{svg_uri('logo.svg')}" alt="Logo Mata Satelit">
+  <img src="{svg_uri('logo.svg')}" alt="Logo TerraWatch">
   <div>
-    <div class="ms-brand-nama">Mata Satelit</div>
-    <div class="ms-brand-sub">Tebak wilayah dari citra EuroSAT</div>
+    <div class="ms-brand-nama">TerraWatch</div>
+    <div class="ms-brand-sub">Mengawasi bumi dari citra EuroSAT</div>
   </div>
 </div>
 """

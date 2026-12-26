@@ -1,4 +1,4 @@
-# Tema dashboard "Mata Satelit": Kebun Klasifikasi (sama dengan dashboard Flask Modul 6), tosca, koral, mangga
+# Tema dashboard "TerraWatch": Kebun Klasifikasi (sama dengan dashboard Flask Modul 6), tosca, koral, mangga
 [server]
 # folder data mentah dan model besar tidak perlu dipantau perubahannya
 folderWatchBlacklist = ["data", "models", "outputs", ".venv", "notebooks"]

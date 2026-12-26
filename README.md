@@ -1,5 +1,7 @@
-# 🛰️ Mata Satelit
+# 🛰️ TerraWatch
 ### Klasifikasi Jenis Wilayah dari Citra Satelit EuroSAT dengan Deep Learning
+
+> ***Terra*** (bumi) + ***watch*** (mengawasi): dashboard yang mengawasi bumi dari citra satelit. Ia menebak jenis wilayah di tiap potongan citra dan memantau perubahan lahan dari waktu ke waktu.
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](LINK_LIVE_DEMO)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
@@ -369,7 +371,7 @@ Sebagai gambaran (paper memakai split 80/20, jadi tidak bisa dibandingkan persis
 
 ## ✨ Fitur Dashboard
 
-Dashboard **Mata Satelit** dibuat dengan Streamlit dan memiliki **10 halaman**. Model dipilih langsung di halaman Single test dan Batch test (bawaannya model terbaik).
+Dashboard **TerraWatch** dibuat dengan Streamlit dan memiliki **10 halaman**. Model dipilih langsung di halaman Single test dan Batch test (bawaannya model terbaik).
 
 | Menu | Halaman | Isi |
 |---|---|---|
@@ -534,7 +536,7 @@ Normalisasi dan resize ke 128×128 sudah ada di dalam model, jadi citra cukup di
 
 ### 🎉 Coba sekarang
 
-Dashboard dapat diakses di: **[Mata Satelit di Streamlit Community Cloud](LINK_LIVE_DEMO)**
+Dashboard dapat diakses di: **[TerraWatch di Streamlit Community Cloud](LINK_LIVE_DEMO)**
 
 ### Fitur di demo
 

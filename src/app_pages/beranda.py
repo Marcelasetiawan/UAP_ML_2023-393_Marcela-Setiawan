@@ -23,7 +23,7 @@ hero(
 
 st.space("small")
 maskot(
-    "<b>Halo, aku Si Mata!</b> 👋 Aku satelit kecil yang suka menebak wilayah dari atas. "
+    "<b>Halo, aku Si Terra!</b> 👋 Aku satelit kecil yang suka mengawasi bumi dari atas. "
     "Kasih aku satu potong foto satelit, nanti aku tebak itu hutan, sungai, atau permukiman. Mau coba yang mana dulu?"
 )
 st.space("small")
