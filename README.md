@@ -3,7 +3,7 @@
 
 > ***Terra*** (bumi) + ***watch*** (mengawasi): dashboard yang mengawasi bumi dari citra satelit. Ia menebak jenis wilayah di tiap potongan citra dan memantau perubahan lahan dari waktu ke waktu.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](LINK_LIVE_DEMO)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://terrawatch-eurosat.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?logo=tensorflow)
 ![Keras](https://img.shields.io/badge/Keras-3.16-red?logo=keras)
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/XAI-Grad--CAM-orange" alt="Grad-CAM">
 </div>
 
-**🌐 Live Demo:** [LINK_LIVE_DEMO](LINK_LIVE_DEMO)
+**🌐 Live Demo:** [terrawatch-eurosat.streamlit.app](https://terrawatch-eurosat.streamlit.app/)
 
 ---
 
@@ -536,7 +536,7 @@ Normalisasi dan resize ke 128×128 sudah ada di dalam model, jadi citra cukup di
 
 ### 🎉 Coba sekarang
 
-Dashboard dapat diakses di: **[TerraWatch di Streamlit Community Cloud](LINK_LIVE_DEMO)**
+Dashboard dapat diakses di: **[TerraWatch di Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)**
 
 ### Fitur di demo
 
@@ -642,7 +642,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 Praktikum Machine Learning, Universitas Muhammadiyah Malang
 
 ### 🔗 Tautan Proyek
-- **Live Demo:** [Streamlit Community Cloud](LINK_LIVE_DEMO)
+- **Live Demo:** [Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)
 - **Repository:** [GitHub](https://github.com/Marcelasetiawan/UAP_ML_2023-393_Marcela-Setiawan)
 - **Dataset:** [Zenodo – EuroSAT](https://zenodo.org/records/7711810)
 
