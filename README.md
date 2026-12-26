@@ -1,4 +1,4 @@
-# 🛰️ TerraWatch
+# TerraWatch
 ### Klasifikasi Jenis Wilayah dari Citra Satelit EuroSAT dengan Deep Learning
 
 > ***Terra*** (bumi) + ***watch*** (mengawasi): dashboard yang mengawasi bumi dari citra satelit. Ia menebak jenis wilayah di tiap potongan citra dan memantau perubahan lahan dari waktu ke waktu.
@@ -17,32 +17,32 @@
   <img src="https://img.shields.io/badge/XAI-Grad--CAM-orange" alt="Grad-CAM">
 </div>
 
-**🌐 Live Demo:** [terrawatch-eurosat.streamlit.app](https://terrawatch-eurosat.streamlit.app/)
+**Live Demo:** [terrawatch-eurosat.streamlit.app](https://terrawatch-eurosat.streamlit.app/)
 
 ---
 
-## 📋 Daftar Isi
+## Daftar Isi
 
-- [Deskripsi Proyek](#-deskripsi-proyek)
-- [Dataset](#-dataset)
-- [Deskripsi Model](#-deskripsi-model)
-- [Hasil dan Analisis](#-hasil-dan-analisis)
-- [Performa per Kelas](#-performa-per-kelas)
-- [Analisis Kesalahan](#-analisis-kesalahan)
-- [Perbandingan Menyeluruh](#-perbandingan-menyeluruh)
-- [Fitur Dashboard](#-fitur-dashboard)
-- [Langkah Instalasi](#-langkah-instalasi)
-- [Cara Menjalankan](#-cara-menjalankan)
-- [Live Demo](#-live-demo)
-- [Struktur Proyek](#-struktur-proyek)
-- [Teknologi](#-teknologi)
-- [Pengembangan Selanjutnya](#-pengembangan-selanjutnya)
-- [Referensi](#-referensi)
-- [Penulis](#-penulis)
+- [Deskripsi Proyek](#deskripsi-proyek)
+- [Dataset](#dataset)
+- [Deskripsi Model](#deskripsi-model)
+- [Hasil dan Analisis](#hasil-dan-analisis)
+- [Performa per Kelas](#performa-per-kelas)
+- [Analisis Kesalahan](#analisis-kesalahan)
+- [Perbandingan Menyeluruh](#perbandingan-menyeluruh)
+- [Fitur Dashboard](#fitur-dashboard)
+- [Langkah Instalasi](#langkah-instalasi)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Live Demo](#live-demo)
+- [Struktur Proyek](#struktur-proyek)
+- [Teknologi](#teknologi)
+- [Pengembangan Selanjutnya](#pengembangan-selanjutnya)
+- [Referensi](#referensi)
+- [Penulis](#penulis)
 
 ---
 
-## 📖 Deskripsi Proyek
+## Deskripsi Proyek
 
 ### Latar Belakang
 
@@ -54,24 +54,24 @@ Citra satelit dipakai untuk memantau tata guna lahan: berapa luas hutan, lahan p
 2. Mengukur pengaruh **augmentasi data** terhadap performa dan overfitting.
 3. Menyajikan model dalam **dashboard web interaktif** yang dilengkapi penjelasan visual (**Grad-CAM**).
 
-### 🎓 Konteks Akademik
+### Konteks Akademik
 
 - **Mata kuliah:** Praktikum Machine Learning
 - **Tugas:** Ujian Akhir Praktikum (UAP)
 - **Institusi:** Universitas Muhammadiyah Malang
 
-### 🌟 Poin Utama
+### Poin Utama
 
-- ✅ Dataset 27.000 citra, 10 kelas (syarat UAP: ≥5.000 data dan ≥3 kelas)
-- ✅ Pembersihan duplikat (MD5 + dHash) sebelum split → 26.731 citra
-- ✅ Augmentasi 1:1 hanya pada data train (batas UAP maksimal 1:4)
-- ✅ 2 arsitektur × 2 jenis data = **4 model** dibandingkan
-- ✅ Model terbaik: **EfficientNetB0 + augmentasi, akurasi test 98,18%**
-- ✅ Dashboard Streamlit 10 halaman: single & batch test, **Grad-CAM**, deteksi perubahan lahan, dan mini game
+- Dataset 27.000 citra, 10 kelas (syarat UAP: ≥5.000 data dan ≥3 kelas)
+- Pembersihan duplikat (MD5 + dHash) sebelum split → 26.731 citra
+- Augmentasi 1:1 hanya pada data train (batas UAP maksimal 1:4)
+- 2 arsitektur × 2 jenis data = **4 model** dibandingkan
+- Model terbaik: **EfficientNetB0 + augmentasi, akurasi test 98,18%**
+- Dashboard Streamlit 10 halaman: single & batch test, **Grad-CAM**, deteksi perubahan lahan, dan mini game
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 ### Sumber
 
@@ -149,9 +149,9 @@ Augmentasi dilakukan **setelah** split dan **hanya pada data train**, supaya dat
 
 ---
 
-## 🧠 Deskripsi Model
+## Deskripsi Model
 
-### 1️⃣ CNN dari Nol (Base Model)
+### 1. CNN dari Nol (Base Model)
 
 **Arsitektur:**
 ```
@@ -182,7 +182,7 @@ Dense (10, softmax)
 
 ---
 
-### 2️⃣ EfficientNetB0 (Transfer Learning, bobot ImageNet)
+### 2. EfficientNetB0 (Transfer Learning, bobot ImageNet)
 
 **Arsitektur:**
 ```
@@ -210,7 +210,7 @@ Dense (10, softmax)
 
 ---
 
-### ⚙️ Konfigurasi Training (semua model)
+### Konfigurasi Training (semua model)
 
 | Pengaturan | Nilai |
 |---|---|
@@ -225,20 +225,20 @@ Dense (10, softmax)
 
 ---
 
-## 📈 Hasil dan Analisis
+## Hasil dan Analisis
 
-### 🏆 Perbandingan Model (data test, 4.010 citra)
+### Perbandingan Model (data test, 4.010 citra)
 
 | Model | Accuracy | Precision | Recall | F1-Score | Gap (train−val) | Epoch terbaik | Waktu training | Inferensi |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | CNN-Ori | 96,91% | 0,9686 | 0,9681 | 0,9683 | 3,04% | 30 | 47,0 menit | 1,3 ms |
 | CNN-Aug | 97,66% | 0,9761 | 0,9755 | 0,9758 | 2,06% | 29 | 106,3 menit | 1,2 ms |
 | EffNet-Ori | 97,66% | 0,9762 | 0,9754 | 0,9757 | 2,16% | 14 | 40,1 menit | 4,3 ms |
-| **EffNet-Aug** 🏆 | **98,18%** | **0,9816** | **0,9811** | **0,9813** | **1,88%** | 14 | 73,5 menit | 4,4 ms |
+| **EffNet-Aug** (terbaik) | **98,18%** | **0,9816** | **0,9811** | **0,9813** | **1,88%** | 14 | 73,5 menit | 4,4 ms |
 
 *Precision, recall, dan F1 memakai rata-rata macro. Inferensi = waktu prediksi per citra di CPU.*
 
-### 📊 Visualisasi Performa
+### Visualisasi Performa
 
 ```
 Akurasi test
@@ -256,7 +256,7 @@ EffNet-Aug  ██████████████████████�
 2. **Transfer learning lebih unggul.** EffNet-Ori yang memakai data asli sudah setara dengan CNN yang memakai augmentasi, dan butuh epoch jauh lebih sedikit (14 vs 29–30).
 3. **Ada harga yang dibayar.** EfficientNet sekitar 3,5× lebih lambat saat memprediksi dan ukuran filenya sekitar 3× lebih besar (46,6 MB vs 14 MB). Untuk perangkat yang terbatas, CNN-Aug masih jadi pilihan yang masuk akal.
 
-### 💻 Kurva Akurasi dan Loss
+### Kurva Akurasi dan Loss
 
 **Model dengan data original**
 
@@ -274,7 +274,7 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 
 ---
 
-## 🎯 Performa per Kelas
+## Performa per Kelas
 
 ### F1-Score per kelas untuk keempat model
 
@@ -295,7 +295,7 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 
 ![F1 per kelas](outputs/f1_per_kelas.png)
 
-**Pemenang: EffNet-Aug** ✅ terbaik di 7 dari 10 kelas.
+**Pemenang: EffNet-Aug**, terbaik di 7 dari 10 kelas.
 
 - **Kelas termudah:** Forest dan SeaLake (F1 ≥ 0,99 di semua model). Warna dan teksturnya seragam dan khas.
 - **Kelas tersulit:** PermanentCrop, terendah di semua model (0,9319 → 0,9601). Kenaikan terbesar juga terjadi di kelas ini (+2,8 poin dari CNN-Ori ke EffNet-Aug).
@@ -303,7 +303,7 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 
 ---
 
-## 🔍 Analisis Kesalahan
+## Analisis Kesalahan
 
 ### Ringkasan kesalahan tiap model
 
@@ -347,14 +347,14 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 
 ---
 
-## 📊 Perbandingan Menyeluruh
+## Perbandingan Menyeluruh
 
-| Model | ✅ Kelebihan | ⚠️ Kekurangan | 💡 Cocok untuk |
+| Model | Kelebihan | Kekurangan | Cocok untuk |
 |---|---|---|---|
 | **CNN-Ori** | • Paling ringan (14 MB)<br>• Cepat (±1,3 ms/citra)<br>• Tidak bergantung bobot pretrained | • Akurasi terendah (96,91%)<br>• Gap paling besar (3,04%)<br>• Masih membaik di epoch terakhir | Pembanding dasar (*baseline*) |
 | **CNN-Aug** | • Akurasi naik tanpa menambah ukuran model<br>• Prediksi tercepat (±1,2 ms/citra) | • Training paling lama (106 menit)<br>• Masih kalah dari EfficientNet | Perangkat terbatas / butuh prediksi cepat |
 | **EffNet-Ori** | • Akurasi tinggi dengan sedikit epoch (14)<br>• Training tercepat (40 menit)<br>• Terbaik di Industrial & Residential | • File besar (46,6 MB)<br>• Inferensi ±3,5× lebih lambat dari CNN | Data terbatas, ingin hasil cepat |
-| **EffNet-Aug** 🏆 | • Akurasi & F1 terbaik (98,18% / 0,9813)<br>• Gap terkecil (1,88%)<br>• Salah paling sedikit (73) | • Paling berat dari sisi ukuran dan waktu prediksi | Model utama di dashboard (akurasi paling penting) |
+| **EffNet-Aug** (terbaik) | • Akurasi & F1 terbaik (98,18% / 0,9813)<br>• Gap terkecil (1,88%)<br>• Salah paling sedikit (73) | • Paling berat dari sisi ukuran dan waktu prediksi | Model utama di dashboard (akurasi paling penting) |
 
 ### Pembanding dari Paper EuroSAT
 
@@ -369,35 +369,35 @@ Sebagai gambaran (paper memakai split 80/20, jadi tidak bisa dibandingkan persis
 
 ---
 
-## ✨ Fitur Dashboard
+## Fitur Dashboard
 
 Dashboard **TerraWatch** dibuat dengan Streamlit dan memiliki **10 halaman**. Model dipilih langsung di halaman Single test dan Batch test (bawaannya model terbaik).
 
 | Menu | Halaman | Isi |
 |---|---|---|
-| Utama | 🏠 Beranda | Ringkasan proyek, metrik utama, 10 kelas wilayah |
-| Pengujian | 🔍 Single test | Unggah 1 citra (atau pilih contoh test), lihat tebakan, top-5 probabilitas, **Grad-CAM**, dan pendapat keempat model |
-| Pengujian | 🗂️ Batch test | Unggah banyak citra sekaligus (maks. 200), lihat akurasi, confusion matrix, galeri, filter yang meleset, unduh CSV |
-| Pengujian | 🕰️ Mesin Waktu Lahan | Deteksi perubahan lahan dari dua citra (sebelum & sesudah): citra dipotong per ubin 64×64, tiap ubin ditebak, lalu dibandingkan |
-| Seru-seruan | 🎮 Adu tebak | Mini game: tebak jenis wilayah melawan model |
-| Model | 🧠 Model yang dipakai | Alur arsitektur CNN dan EfficientNetB0, ringkasan layer |
-| Model | 📈 Performa model | Tabel perbandingan, confusion matrix, metrik per kelas, kurva training |
-| Model | ⚖️ Perbandingan skenario | Bandingkan 2 model: apa yang diubah dan bagaimana pengaruhnya, lengkap dengan bukti di 200 citra test |
-| Data | 🔄 Original vs augmentasi | Jumlah data sebelum/sesudah dan demo augmentasi langsung |
-| Data | 📊 Dataset & proses | Tentang EuroSAT, distribusi kelas, alur pengolahan data |
+| Utama | Beranda | Ringkasan proyek, metrik utama, 10 kelas wilayah |
+| Pengujian | Single test | Unggah 1 citra (atau pilih contoh test), lihat tebakan, top-5 probabilitas, **Grad-CAM**, dan pendapat keempat model |
+| Pengujian | Batch test | Unggah banyak citra sekaligus (maks. 200), lihat akurasi, confusion matrix, galeri, filter yang meleset, unduh CSV |
+| Pengujian | Mesin Waktu Lahan | Deteksi perubahan lahan dari dua citra (sebelum & sesudah): citra dipotong per ubin 64×64, tiap ubin ditebak, lalu dibandingkan |
+| Seru-seruan | Adu tebak | Mini game: tebak jenis wilayah melawan model |
+| Model | Model yang dipakai | Alur arsitektur CNN dan EfficientNetB0, ringkasan layer |
+| Model | Performa model | Tabel perbandingan, confusion matrix, metrik per kelas, kurva training |
+| Model | Perbandingan skenario | Bandingkan 2 model: apa yang diubah dan bagaimana pengaruhnya, lengkap dengan bukti di 200 citra test |
+| Data | Original vs augmentasi | Jumlah data sebelum/sesudah dan demo augmentasi langsung |
+| Data | Dataset & proses | Tentang EuroSAT, distribusi kelas, alur pengolahan data |
 
-### 🖼️ Single test
+### Single test
 - Pilih model (CNN / EfficientNetB0, data asli / augmentasi)
 - Pilih contoh dari data test atau unggah citra sendiri (JPG/PNG)
 - Tampil: kelas tebakan, tingkat keyakinan, top-5 probabilitas, status benar/salah (jika label diketahui)
 - **Grad-CAM** menampilkan bagian citra yang paling diperhatikan model, dengan slider kekuatan warna
 
-### 📁 Batch test
+### Batch test
 - Ambil acak dari data test, per kelas, atau unggah banyak citra sekaligus
 - Ringkasan: jumlah citra, rata-rata keyakinan, akurasi, sebaran tebakan, confusion matrix
 - Galeri hasil (bisa ditampilkan yang meleset saja) dan **unduh hasil CSV**
 
-### 🕰️ Mesin Waktu Lahan
+### Mesin Waktu Lahan
 - Tiga sumber citra: simulasi dari data test, foto Sentinel-2 asli (Grünheide, Jerman, 2019 vs 2023), atau unggah sendiri
 - Peta kelas per ubin, peta perubahan, tabel "berubah dari apa menjadi apa", dan perkiraan luas (1 ubin = 0,41 km²)
 
@@ -410,7 +410,7 @@ Nama file contoh memakai format `Kelas_nomor.jpg`, sehingga dashboard bisa menge
 
 ---
 
-## ⚙️ Langkah Instalasi
+## Langkah Instalasi
 
 ### Prasyarat
 
@@ -459,7 +459,7 @@ data/raw/EuroSAT_RGB.zip
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 ### Dashboard
 
@@ -532,25 +532,25 @@ Normalisasi dan resize ke 128×128 sudah ada di dalam model, jadi citra cukup di
 
 ---
 
-## 🌐 Live Demo
+## Live Demo
 
-### 🎉 Coba sekarang
+### Coba sekarang
 
 Dashboard dapat diakses di: **[TerraWatch di Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)**
 
 ### Fitur di demo
 
-- ✅ Keempat model tersedia
-- ✅ Single & batch test dengan Grad-CAM
-- ✅ Mesin Waktu Lahan (deteksi perubahan lahan)
-- ✅ Mini game Adu tebak
-- ✅ Tanpa instalasi
+- Keempat model tersedia
+- Single & batch test dengan Grad-CAM
+- Mesin Waktu Lahan (deteksi perubahan lahan)
+- Mini game Adu tebak
+- Tanpa instalasi
 
 Gunakan citra dari folder [`contoh_unggah/`](contoh_unggah/) atau citra satelit 64×64 milikmu sendiri.
 
 ---
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 UAP_ML_2023-393_Marcela-Setiawan/
@@ -596,7 +596,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 🛠️ Teknologi
+## Teknologi
 
 | Kategori | Yang dipakai |
 |---|---|
@@ -609,7 +609,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 🔮 Pengembangan Selanjutnya
+## Pengembangan Selanjutnya
 
 1. **Memakai 13 band Sentinel-2**, tidak hanya RGB (paper EuroSAT menunjukkan band tambahan bisa menaikkan akurasi).
 2. **Menambah data dari wilayah lain** (misalnya Indonesia). EuroSAT hanya berisi wilayah Eropa, sehingga model bisa kurang tepat pada citra dari daerah dengan pola lahan berbeda (*domain shift*).
@@ -620,7 +620,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 📚 Referensi
+## Referensi
 
 ### Dataset
 - Helber, P., Bischke, B., Dengel, A., & Borth, D. (2019). *EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification.* IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 12(7), 2217–2226. https://arxiv.org/abs/1709.00029
@@ -636,31 +636,31 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 👤 Penulis
+## Penulis
 
 **Marcela Setiawan** (2023-393)
 Praktikum Machine Learning, Universitas Muhammadiyah Malang
 
-### 🔗 Tautan Proyek
+### Tautan Proyek
 - **Live Demo:** [Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)
 - **Repository:** [GitHub](https://github.com/Marcelasetiawan/UAP_ML_2023-393_Marcela-Setiawan)
 - **Dataset:** [Zenodo – EuroSAT](https://zenodo.org/records/7711810)
 
 ---
 
-## 📊 Ringkasan Singkat
+## Ringkasan Singkat
 
 <div align="center">
 
 | Metrik | Nilai |
 |---|---|
-| 🎯 Akurasi terbaik | **98,18%** (EffNet-Aug) |
-| 🏆 F1 terbaik | **0,9813** (EffNet-Aug) |
-| 📦 Model dibandingkan | 4 |
-| 🗺️ Kelas | 10 |
-| 🖼️ Total citra | 26.731 (setelah dibersihkan) |
-| 🧪 Citra test | 4.010 |
-| ⚡ Inferensi | ±1,2 ms (CNN) – ±4,4 ms (EfficientNet) per citra |
-| 🧭 Halaman dashboard | 10 |
+| Akurasi terbaik | **98,18%** (EffNet-Aug) |
+| F1 terbaik | **0,9813** (EffNet-Aug) |
+| Model dibandingkan | 4 |
+| Kelas | 10 |
+| Total citra | 26.731 (setelah dibersihkan) |
+| Citra test | 4.010 |
+| Inferensi | ±1,2 ms (CNN) – ±4,4 ms (EfficientNet) per citra |
+| Halaman dashboard | 10 |
 
 </div>
