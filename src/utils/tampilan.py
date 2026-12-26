@@ -31,8 +31,9 @@ KRIM = "#ffffff"       # isian kartu (putih)
 TOSKA = "#ece8ff"      # lavender muda (pilihan aktif)
 REDUP = "#5f7482"      # teks keterangan
 PINK = "#ffffff"       # kartu
-MENU_ISI = "#ffe7a3"   # menu sidebar yang belum dipilih (kuning mangga muda)
-MENU_SUB = "#fff4d1"   # sub-menu pilihan model (kuning lebih pucat)
+MENU_ISI = "#e3f5f1"   # menu sidebar yang belum dipilih (mint pucat)
+MENU_SUB = "#f1faf8"   # sub-menu pilihan model (mint lebih pucat)
+MENU_SOROT = "#ffffff" # menu disorot mouse (putih)
 
 # warna isian kecil (chip, ikon, langkah) dan warna aksennya (ikon, bar)
 PASTEL = {
@@ -244,18 +245,18 @@ def pasang_gaya() -> None:
 [class*="st-key-seksi_"] button p {{ font-family: "Baloo 2", sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: {MATAHARI}; }}
 [class*="st-key-seksi_"] button span {{ color: {MATAHARI}; }}
 
-/* menu belum dipilih: stiker kuning mangga | disorot: kuning terang + terangkat | aktif: koral, teks putih */
+/* menu belum dipilih: mint pucat | disorot: putih + terangkat | aktif: koral, teks putih */
 [class*="st-key-nav_"] {{ margin-bottom: .35rem; }}
 [class*="st-key-nav_"] a, [class*="st-key-nav_induk"] button {{
     padding: .55rem .85rem; border-radius: .9rem;
     background: {MENU_ISI} !important;
-    border: 2px solid {TINTA}; box-shadow: 2px 2px 0 {TINTA};
+    border: 2px solid rgba(31, 59, 77, .18); box-shadow: 0 2px 0 rgba(31, 59, 77, .18);
     transition: background .15s, transform .1s, box-shadow .1s;
 }}
 [class*="st-key-nav_"] a p, [class*="st-key-nav_"] a span {{ font-size: 1rem; font-weight: 600; color: {TINTA}; }}
 [class*="st-key-nav_"] a:hover, [class*="st-key-nav_induk"] button:hover {{
-    background: {MATAHARI} !important; border-color: {TINTA};
-    transform: translate(-1px, -1px); box-shadow: 3px 3px 0 {TINTA};
+    background: {MENU_SOROT} !important; border-color: rgba(31, 59, 77, .35);
+    transform: translateY(-1px); box-shadow: 0 3px 0 rgba(31, 59, 77, .25);
 }}
 [class*="st-key-nav_aktif"] a, [class*="st-key-nav_sub_aktif"] a {{
     background: {LAUT} !important; border: 2px solid {TINTA}; box-shadow: 4px 4px 0 {TINTA};
@@ -281,7 +282,7 @@ def pasang_gaya() -> None:
     border-left: 2px dashed rgba(255, 255, 255, .55);
 }}
 [class*="st-key-nav_sub_"] a {{ padding: .38rem .7rem; background: {MENU_SUB} !important; }}
-[class*="st-key-nav_sub_"] a:hover {{ background: {MATAHARI} !important; }}
+[class*="st-key-nav_sub_"] a:hover {{ background: {MENU_SOROT} !important; }}
 [class*="st-key-nav_sub_aktif"] a, [class*="st-key-nav_sub_aktif"] a:hover {{ background: {LAUT} !important; }}
 [class*="st-key-nav_sub_"] a p, [class*="st-key-nav_sub_"] a span {{ font-size: .92rem; }}
 [class*="st-key-nav_sub_aktif"] {{ border-left-color: {MATAHARI}; }}
