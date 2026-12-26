@@ -31,6 +31,8 @@ KRIM = "#ffffff"       # isian kartu (putih)
 TOSKA = "#ece8ff"      # lavender muda (pilihan aktif)
 REDUP = "#5f7482"      # teks keterangan
 PINK = "#ffffff"       # kartu
+MENU_ISI = "#ffe7a3"   # menu sidebar yang belum dipilih (kuning mangga muda)
+MENU_SUB = "#fff4d1"   # sub-menu pilihan model (kuning lebih pucat)
 
 # warna isian kecil (chip, ikon, langkah) dan warna aksennya (ikon, bar)
 PASTEL = {
@@ -242,38 +244,45 @@ def pasang_gaya() -> None:
 [class*="st-key-seksi_"] button p {{ font-family: "Baloo 2", sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: {MATAHARI}; }}
 [class*="st-key-seksi_"] button span {{ color: {MATAHARI}; }}
 
-[class*="st-key-nav_"] {{ margin-bottom: .2rem; }}
+/* menu belum dipilih: stiker kuning mangga | disorot: kuning terang + terangkat | aktif: koral, teks putih */
+[class*="st-key-nav_"] {{ margin-bottom: .35rem; }}
 [class*="st-key-nav_"] a, [class*="st-key-nav_induk"] button {{
     padding: .55rem .85rem; border-radius: .9rem;
-    background: rgba(255, 255, 255, .08) !important;
-    border: 2px solid rgba(255, 255, 255, .32);
-    transition: background .15s, transform .1s;
+    background: {MENU_ISI} !important;
+    border: 2px solid {TINTA}; box-shadow: 2px 2px 0 {TINTA};
+    transition: background .15s, transform .1s, box-shadow .1s;
 }}
-[class*="st-key-nav_"] a p, [class*="st-key-nav_"] a span {{ font-size: 1rem; font-weight: 600; color: #fff; }}
+[class*="st-key-nav_"] a p, [class*="st-key-nav_"] a span {{ font-size: 1rem; font-weight: 600; color: {TINTA}; }}
 [class*="st-key-nav_"] a:hover, [class*="st-key-nav_induk"] button:hover {{
-    background: rgba(255, 255, 255, .18) !important; border-color: rgba(255, 255, 255, .6);
+    background: {MATAHARI} !important; border-color: {TINTA};
+    transform: translate(-1px, -1px); box-shadow: 3px 3px 0 {TINTA};
 }}
 [class*="st-key-nav_aktif"] a, [class*="st-key-nav_sub_aktif"] a {{
-    background: {KERTAS} !important; border: 2px solid {TINTA}; box-shadow: 3px 3px 0 {TINTA};
+    background: {LAUT} !important; border: 2px solid {TINTA}; box-shadow: 4px 4px 0 {TINTA};
 }}
-[class*="st-key-nav_aktif"] a:hover, [class*="st-key-nav_sub_aktif"] a:hover {{ background: {KERTAS} !important; border-color: {TINTA}; transform: none; }}
+[class*="st-key-nav_aktif"] a:hover, [class*="st-key-nav_sub_aktif"] a:hover {{
+    background: {LAUT} !important; border-color: {TINTA}; transform: none; box-shadow: 4px 4px 0 {TINTA};
+}}
 [class*="st-key-nav_aktif"] a p, [class*="st-key-nav_aktif"] a span,
-[class*="st-key-nav_sub_aktif"] a p, [class*="st-key-nav_sub_aktif"] a span {{ color: {TINTA}; font-weight: 700; }}
+[class*="st-key-nav_sub_aktif"] a p, [class*="st-key-nav_sub_aktif"] a span {{ color: #fff; font-weight: 700; }}
 
 [class*="st-key-nav_induk"] button {{ min-height: 0; width: 100%; }}
 [class*="st-key-nav_induk"] button > div {{ width: 100%; justify-content: flex-start; }}
 [class*="st-key-nav_induk"] button > div > span:first-child {{ flex: 1; text-align: left; justify-content: flex-start; }}
 [class*="st-key-nav_induk"] button > div > span:first-child > [data-testid="stIconMaterial"] {{ margin-left: auto; }}
-[class*="st-key-nav_induk"] button p {{ font-size: 1rem; font-weight: 600; color: #fff; text-align: left; }}
-[class*="st-key-nav_induk"] button span {{ color: rgba(255, 255, 255, .9); }}
-[class*="st-key-nav_induk_aktif"] button {{ background: {LAUT} !important; border: 2px solid {TINTA}; box-shadow: 3px 3px 0 {TINTA}; }}
-[class*="st-key-nav_induk_aktif"] button p {{ font-weight: 700; color: #fff; }}
+[class*="st-key-nav_induk"] button p {{ font-size: 1rem; font-weight: 600; color: {TINTA}; text-align: left; }}
+[class*="st-key-nav_induk"] button span {{ color: {TINTA}; }}
+[class*="st-key-nav_induk_aktif"] button {{ background: {LAUT} !important; border: 2px solid {TINTA}; box-shadow: 4px 4px 0 {TINTA}; }}
+[class*="st-key-nav_induk_aktif"] button:hover {{ background: {LAUT} !important; transform: none; box-shadow: 4px 4px 0 {TINTA}; }}
+[class*="st-key-nav_induk_aktif"] button p, [class*="st-key-nav_induk_aktif"] button span {{ font-weight: 700; color: #fff; }}
 
 [class*="st-key-nav_sub_"] {{
     width: calc(100% - 1.4rem); margin-left: 1.4rem; padding-left: .55rem;
-    border-left: 2px dashed rgba(255, 255, 255, .45);
+    border-left: 2px dashed rgba(255, 255, 255, .55);
 }}
-[class*="st-key-nav_sub_"] a {{ padding: .38rem .7rem; }}
+[class*="st-key-nav_sub_"] a {{ padding: .38rem .7rem; background: {MENU_SUB} !important; }}
+[class*="st-key-nav_sub_"] a:hover {{ background: {MATAHARI} !important; }}
+[class*="st-key-nav_sub_aktif"] a, [class*="st-key-nav_sub_aktif"] a:hover {{ background: {LAUT} !important; }}
 [class*="st-key-nav_sub_"] a p, [class*="st-key-nav_sub_"] a span {{ font-size: .92rem; }}
 [class*="st-key-nav_sub_aktif"] {{ border-left-color: {MATAHARI}; }}
 
