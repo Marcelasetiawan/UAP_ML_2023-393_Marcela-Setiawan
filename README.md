@@ -75,12 +75,13 @@
   - [12.2 Fitur di demo](#122-fitur-di-demo)
 - [13. Struktur Proyek](#13-struktur-proyek)
 - [14. Teknologi](#14-teknologi)
-- [15. Referensi](#15-referensi)
-  - [15.1 Dataset](#151-dataset)
-  - [15.2 Model dan Metode](#152-model-dan-metode)
-  - [15.3 Tools](#153-tools)
-- [16. Tautan Proyek](#16-tautan-proyek)
-- [17. Ringkasan Singkat](#17-ringkasan-singkat)
+- [15. Pengembangan Selanjutnya](#15-pengembangan-selanjutnya)
+- [16. Referensi](#16-referensi)
+  - [16.1 Dataset](#161-dataset)
+  - [16.2 Model dan Metode](#162-model-dan-metode)
+  - [16.3 Tools](#163-tools)
+- [17. Tautan Proyek](#17-tautan-proyek)
+- [18. Ringkasan Singkat](#18-ringkasan-singkat)
 
 ---
 
@@ -787,23 +788,34 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 15. Referensi
+## 15. Pengembangan Selanjutnya
 
-### 15.1 Dataset
+1. **Memakai 13 band Sentinel-2**, tidak hanya RGB (paper EuroSAT menunjukkan band tambahan bisa menaikkan akurasi).
+2. **Menambah data dari wilayah lain** (misalnya Indonesia). EuroSAT hanya berisi wilayah Eropa, sehingga model bisa kurang tepat pada citra dari daerah dengan pola lahan berbeda (*domain shift*).
+3. **Ensemble** keempat model (voting) untuk kelas yang sering tertukar.
+4. **Menambah epoch** untuk CNN-Ori, karena epoch terbaiknya masih di epoch terakhir (30).
+5. **Mencoba arsitektur lain** (ResNet50, MobileNetV2) sebagai pembanding tambahan.
+6. **REST API** terpisah agar model bisa dipakai aplikasi lain.
+
+---
+
+## 16. Referensi
+
+### 16.1 Dataset
 - Helber, P., Bischke, B., Dengel, A., & Borth, D. (2019). *EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification.* IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 12(7), 2217–2226. https://arxiv.org/abs/1709.00029
 - Citra sebelum-sesudah: Copernicus Sentinel-2 (Copernicus Browser) dan Sentinel-2 cloudless (https://s2maps.eu, EOX IT Services GmbH, CC BY-NC-SA 4.0). Contains modified Copernicus Sentinel data 2019 dan 2023.
 
-### 15.2 Model dan Metode
+### 16.2 Model dan Metode
 - Tan, M., & Le, Q. V. (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.* ICML 2019.
 - Selvaraju, R. R., dkk. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV 2017.
 
-### 15.3 Tools
+### 16.3 Tools
 - Dokumentasi TensorFlow/Keras: https://www.tensorflow.org/
 - Dokumentasi Streamlit: https://docs.streamlit.io/
 
 ---
 
-## 16. Tautan Proyek
+## 17. Tautan Proyek
 
 - **Live Demo:** [Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)
 - **Repository:** [GitHub](https://github.com/Marcelasetiawan/UAP_ML_2023-393_Marcela-Setiawan)
@@ -811,7 +823,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 17. Ringkasan Singkat
+## 18. Ringkasan Singkat
 
 <div align="center">
 
