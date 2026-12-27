@@ -72,8 +72,7 @@
   - [14.1 Dataset](#141-dataset)
   - [14.2 Model dan Metode](#142-model-dan-metode)
   - [14.3 Tools](#143-tools)
-- [15. Penulis](#15-penulis)
-  - [15.1 Tautan Proyek](#151-tautan-proyek)
+- [15. Tautan Proyek](#15-tautan-proyek)
 - [16. Ringkasan Singkat](#16-ringkasan-singkat)
 
 ---
@@ -661,12 +660,8 @@ UAP_ML_2023-393_Marcela-Setiawan/
 
 ---
 
-## 15. Penulis
+## 15. Tautan Proyek
 
-**Marcela Setiawan** (2023-393)
-Praktikum Machine Learning, Universitas Muhammadiyah Malang
-
-### 15.1 Tautan Proyek
 - **Live Demo:** [Streamlit Community Cloud](https://terrawatch-eurosat.streamlit.app/)
 - **Repository:** [GitHub](https://github.com/Marcelasetiawan/UAP_ML_2023-393_Marcela-Setiawan)
 - **Dataset:** [Zenodo – EuroSAT](https://zenodo.org/records/7711810)
