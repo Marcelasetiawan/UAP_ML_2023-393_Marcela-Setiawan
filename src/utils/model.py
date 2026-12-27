@@ -52,6 +52,57 @@ def prediksi_semua_model(gambar: Image.Image) -> pd.DataFrame:
     return pd.DataFrame(baris)
 
 
+# ---------- pembatas: apakah citra mirip citra satelit EuroSAT? ----------
+MODEL_PEMBATAS = "effnet_aug"  # fitur lapisan tengahnya dipakai untuk semua model
+
+
+@st.cache_resource
+def _pembatas():
+    """Model fitur lapisan tengah EfficientNetB0 + ringkasan fitur citra train EuroSAT (models/pembatas.npz).
+
+    File .npz dibuat oleh scripts/buat_pembatas.py.
+    """
+    import keras
+
+    data = dict(np.load(MODELS / "pembatas.npz"))
+    lapisan = [str(n) for n in data["lapisan"]]
+    m = muat_model(MODEL_PEMBATAS)
+    resize = next(l for l in m.layers if l.__class__.__name__ == "Resizing")
+    base = next(l for l in m.layers if isinstance(l, keras.Model))
+    inp = keras.Input((UKURAN, UKURAN, 3))
+    tengah = keras.Model(base.inputs, [base.get_layer(n).output for n in lapisan])(resize(inp))
+    model_fitur = keras.Model(inp, [keras.layers.GlobalAveragePooling2D()(t) for t in tengah])
+    return model_fitur, lapisan, data
+
+
+def skor_asing(x: np.ndarray) -> np.ndarray:
+    """Seberapa jauh citra (n, 64, 64, 3) dari citra satelit EuroSAT. Makin besar = makin asing.
+
+    Jarak Mahalanobis fitur ke rata-rata kelas terdekat, dinormalkan dengan citra validasi
+    (0 = jarak umum citra EuroSAT, 1 = batas 1% citra EuroSAT terjauh).
+    """
+    model_fitur, lapisan, d = _pembatas()
+    skor = []
+    for nama, f in zip(lapisan, model_fitur.predict(x, batch_size=64, verbose=0)):
+        z = (f - d[f"{nama}_mu"]) @ d[f"{nama}_W"]
+        selisih = z[:, None] - d[f"{nama}_pusat"][None]
+        jarak = np.sqrt(np.einsum("nkd,de,nke->nk", selisih, d[f"{nama}_presisi"], selisih).min(1))
+        skor.append((jarak - d[f"{nama}_tengah"]) / d[f"{nama}_sebar"])
+    return np.mean(skor, axis=0)
+
+
+def bukan_satelit(daftar: list[Image.Image]) -> np.ndarray:
+    """True untuk citra yang tidak mirip citra satelit EuroSAT (misalnya foto mobil, orang, benda)."""
+    skor = skor_asing(np.stack([siapkan(g) for g in daftar]))
+    return skor > float(_pembatas()[2]["ambang"])
+
+
+def porsi_ubin_asing(ubin: np.ndarray) -> float:
+    """Porsi ubin 64x64 yang tidak mirip citra satelit EuroSAT."""
+    skor = skor_asing(ubin.reshape(-1, UKURAN, UKURAN, 3))
+    return float((skor > float(_pembatas()[2]["ambang"])).mean())
+
+
 @st.cache_resource
 def _model_gradcam(kode: str):
     """Model bantu yang mengeluarkan peta fitur konvolusi terakhir sekaligus outputnya."""

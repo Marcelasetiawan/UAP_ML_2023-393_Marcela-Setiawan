@@ -788,10 +788,10 @@ def kartu_kelas(jumlah: dict | None = None) -> None:
 
 
 # ---------- hasil ----------
-def kartu_hasil(judul_kecil: str, kelas: str, keyakinan: float) -> None:
+def kartu_hasil(judul_kecil: str, kelas: str, keyakinan: float, asing: bool = False) -> None:
     """Ringkasan hasil: contoh citra kelas, nama kelas, dan bar keyakinan."""
     w = WARNA[kelas]
-    emoji, teks, isi = reaksi(keyakinan)
+    emoji, teks, isi = ("🤨", "Ini bukan citra satelit?", PASTEL["pink"][0]) if asing else reaksi(keyakinan)
     st.html(
         f"""
 <div class="ms-hasil">
@@ -844,6 +844,9 @@ def galeri(item: list[dict]) -> None:
             benar = it["label"] == it["prediksi"]
             status = '<span class="ok">✓ benar</span>' if benar else f'<span class="no">✗ asli: {html.escape(NAMA[it["label"]])}</span>'
             kelas = "" if benar else ' class="salah"'
+        if it.get("asing"):
+            status = '<span class="no">⚠ bukan citra satelit?</span>' + (f"<br>{status}" if status else "")
+            kelas = ' class="salah"'
         sel.append(
             f'<figure{kelas}><img src="{it["uri"]}" alt="{html.escape(it.get("nama", ""))}">'
             f'<figcaption><b>{html.escape(NAMA[it["prediksi"]])}</b> {it["keyakinan"]:.0%}<br>{status}</figcaption></figure>'

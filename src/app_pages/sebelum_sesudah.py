@@ -9,11 +9,19 @@ from PIL import Image
 from utils.info import KELAS, MODEL, MODEL_TERBAIK, NAMA, WARNA
 from utils.perubahan import (
     FOLDER_CONTOH, LUAS_UBIN_KM2, citra_simulasi, daftar_contoh_asli, gambar_perubahan, gambar_peta,
-    ringkas, samakan, tebak_ubin, transisi,
+    potong_ubin, ringkas, samakan, tebak_ubin, transisi,
 )
+from utils.model import porsi_ubin_asing
 from utils.tampilan import PASTEL, TINTA, alur, kartu_stat, kepala_halaman, persen
 
 ss = st.session_state
+
+BATAS_UBIN_ASING = 0.3  # peringatan jika >= 30% ubin tidak mirip citra satelit
+
+
+@st.cache_data(show_spinner="Memeriksa apakah ini citra satelit...", max_entries=20)
+def cek_ubin_asing(_g: Image.Image, kunci: str) -> float:
+    return porsi_ubin_asing(potong_ubin(_g))
 
 # keterangan contoh foto asli (file: assets/sebelum_sesudah/<nama>_sebelum.png & _sesudah.png)
 INFO_ASLI = {
@@ -102,6 +110,17 @@ if sumber == "asli":
         "Bandingkan dengan contoh simulasi untuk melihat cara kerja yang ideal.",
         icon=":material/warning:",
     )
+
+if sumber == "unggah":
+    asing_a, asing_b = cek_ubin_asing(a, f"{kunci}_a"), cek_ubin_asing(b, f"{kunci}_b")
+    if max(asing_a, asing_b) >= BATAS_UBIN_ASING:
+        st.error(
+            f"**Citra ini sepertinya bukan citra satelit, atau sangat berbeda dari citra EuroSAT.** "
+            f"{persen(asing_a, 0)} ubin citra sebelum dan {persen(asing_b, 0)} ubin citra sesudah tidak mirip citra satelit "
+            "yang dipelajari model. Peta perubahan di bawah **tidak bisa dipercaya**. Pakai citra satelit 10 m per piksel, "
+            "misalnya dari Copernicus Browser (band B04-B03-B02).",
+            icon=":material/warning:",
+        )
 
 ka, ya = tebak_ubin(a, f"{kunci}_a", kode)
 kb, yb = tebak_ubin(b, f"{kunci}_b", kode)

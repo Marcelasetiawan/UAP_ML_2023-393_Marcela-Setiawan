@@ -58,7 +58,8 @@
   - [9.2 Single test](#92-single-test)
   - [9.3 Batch test](#93-batch-test)
   - [9.4 Mesin Waktu Lahan](#94-mesin-waktu-lahan)
-  - [9.5 Halaman lainnya](#95-halaman-lainnya)
+  - [9.5 Pembatas: peringatan jika bukan citra satelit](#95-pembatas-peringatan-jika-bukan-citra-satelit)
+  - [9.6 Halaman lainnya](#96-halaman-lainnya)
 - [10. Langkah Instalasi](#10-langkah-instalasi)
   - [10.1 Prasyarat](#101-prasyarat)
   - [10.2 Clone repository](#102-clone-repository)
@@ -564,7 +565,41 @@ Dashboard **TerraWatch** dibuat dengan Streamlit dan memiliki **10 halaman**. Mo
 
 ![Mesin Waktu Lahan](docs/tampilan/mesin_waktu_lahan.jpg)
 
-### 9.5 Halaman lainnya
+### 9.5 Pembatas: peringatan jika bukan citra satelit
+
+Model hanya mengenal 10 jenis wilayah, jadi gambar apa pun (misalnya foto mobil) tetap dipaksa masuk ke salah satunya, sering dengan keyakinan tinggi. Di pengujian, foto mobil rata-rata ditebak dengan keyakinan **88%**, dan foto wayang bahkan ditebak "Kawasan industri" **100%**. Karena itu, keyakinan model tidak bisa dipakai sebagai pembatas.
+
+**Cara kerja pembatas:**
+1. Dari model EffNet-Aug diambil fitur lapisan tengah (`block4c_add` dan `block5c_add`). Lapisan ini masih mengenali bentuk umum seperti tekstur lahan, roda, atau wajah.
+2. Fitur 6.000 citra train EuroSAT diringkas menjadi rata-rata tiap kelas beserta sebarannya.
+3. Untuk citra baru dihitung **jarak Mahalanobis** ke kelas terdekat. Jika jaraknya lebih jauh dari 99% citra validasi EuroSAT, citra dianggap **bukan citra satelit** dan muncul peringatan.
+
+Ringkasan fitur disimpan di `models/pembatas.npz` (77 KB) dan dibuat dengan `python scripts/buat_pembatas.py`. Pembatas aktif untuk citra yang **diunggah** di Single test, Batch test, dan Mesin Waktu Lahan (peringatan muncul jika ≥30% ubin tidak mirip citra satelit).
+
+**Hasil uji pembatas:**
+
+| Kelompok gambar | Jumlah | Ditandai "bukan citra satelit" |
+|---|---:|---:|
+| Citra test EuroSAT | 4.010 | 1,6% (salah alarm) |
+| Contoh unggahan (`contoh_unggah/`) | 40 | 0% |
+| Ubin Sentinel-2 Copernicus 10 m (Grünheide) | 212 | 0–2,5% |
+| Foto mobil | 400 | **98,0%** |
+| Foto motor | 400 | **98,5%** |
+| Foto kuda dan rusa | 400 | **99,8%** |
+| Foto tangan (batu-gunting-kertas) | 400 | **100%** |
+| Foto wayang | 400 | **99,0%** |
+| Warna polos dan noise acak | 60 | **100%** |
+
+Citra satelit dengan pengolahan warna atau skala yang jauh berbeda dari EuroSAT (misalnya mosaik Sentinel-2 cloudless dari s2maps) juga bisa ditandai. Ini wajar, karena pada citra seperti itu tebakan model memang kurang bisa dipercaya.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/tampilan/peringatan_single.jpg"><br><b>Single test</b>: foto mobil diberi peringatan</td>
+    <td align="center" width="50%"><img src="docs/tampilan/peringatan_batch.jpg"><br><b>Batch test</b>: 3 dari 8 gambar ditandai</td>
+  </tr>
+</table>
+
+### 9.6 Halaman lainnya
 
 <table>
   <tr>
@@ -718,6 +753,7 @@ Dashboard dapat diakses di: **[TerraWatch di Streamlit Community Cloud](https://
 
 - Keempat model tersedia
 - Single & batch test dengan Grad-CAM
+- Peringatan otomatis jika gambar yang diunggah bukan citra satelit
 - Mesin Waktu Lahan (deteksi perubahan lahan)
 - Mini game Adu tebak
 - Tanpa instalasi
@@ -744,6 +780,7 @@ UAP_ML_2023-393_Marcela-Setiawan/
 │   ├── cnn_aug.keras
 │   ├── effnet_ori.keras
 │   ├── effnet_aug.keras
+│   ├── pembatas.npz             # ringkasan fitur EuroSAT untuk peringatan "bukan citra satelit"
 │   ├── label_map.json           # nomor → nama kelas
 │   └── evaluasi.json            # confusion matrix & metrik per kelas
 ├── notebooks/
@@ -754,7 +791,8 @@ UAP_ML_2023-393_Marcela-Setiawan/
 │   ├── pembagian_data.csv       # daftar citra: train / val / test
 │   └── distribusi_split.png     # grafik jumlah & proporsi tiap kelas setelah split
 ├── scripts/
-│   └── olah_copernicus.py       # versi skrip dari notebook Copernicus
+│   ├── olah_copernicus.py       # versi skrip dari notebook Copernicus
+│   └── buat_pembatas.py         # membuat models/pembatas.npz
 ├── src/
 │   ├── app.py                   # entry point Streamlit
 │   ├── app_pages/               # 10 halaman dashboard

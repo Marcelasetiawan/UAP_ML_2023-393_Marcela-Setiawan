@@ -6,7 +6,7 @@ from PIL import Image
 
 from utils.dataset import buka, label_dari_nama, pemilih_batch, pemilih_contoh
 from utils.info import EMOJI, KELAS, MODEL, NAMA
-from utils.model import gradcam, muat_model, prediksi, prediksi_banyak, prediksi_semua_model, tempel_gradcam
+from utils.model import bukan_satelit, gradcam, muat_model, prediksi, prediksi_banyak, prediksi_semua_model, tempel_gradcam
 from utils.tampilan import (
     galeri,
     gambar_uri,
@@ -20,6 +20,12 @@ from utils.tampilan import (
 )
 
 MAKS_BATCH = 200
+
+PESAN_ASING = (
+    "**Ini sepertinya bukan citra satelit.** Gambar ini tidak mirip dengan citra satelit yang dipelajari model "
+    "(EuroSAT: Sentinel-2, 64×64 px, 10 m per piksel). Model hanya mengenal 10 jenis wilayah, jadi gambar apa pun, "
+    "misalnya foto mobil atau orang, tetap dipaksa masuk ke salah satunya. **Tebakan di bawah tidak bisa dipercaya.**"
+)
 
 
 def tunggal(kode: str) -> None:
@@ -56,9 +62,14 @@ def tunggal(kode: str) -> None:
                     st.caption(f"Ukuran asli {gambar.size[0]}×{gambar.size[1]} px, nanti diperkecil ke 64×64 px seperti data training.")
             if st.button(f"Tebak dengan {nama_model}", type="primary", icon=":material/travel_explore:", key="tombol_tebak", width="stretch", disabled=gambar is None):
                 proba_baru = prediksi(kode, gambar)
-                st.session_state.hasil_tunggal = {"id": id_gambar, "kode": kode, "gambar": gambar, "proba": proba_baru, "label": label_asli}
+                # citra contoh pasti citra EuroSAT; hanya unggahan yang dicek
+                asing = sumber == "unggah" and bool(bukan_satelit([gambar])[0])
+                st.session_state.hasil_tunggal = {"id": id_gambar, "kode": kode, "gambar": gambar, "proba": proba_baru, "label": label_asli, "asing": asing}
                 tebakan = max(proba_baru, key=proba_baru.get)
-                st.toast(f"{nama_model} menebak **{NAMA[tebakan]}**!", icon=EMOJI[tebakan])
+                if asing:
+                    st.toast("Hati-hati, gambar ini sepertinya bukan citra satelit!", icon=":material/warning:")
+                else:
+                    st.toast(f"{nama_model} menebak **{NAMA[tebakan]}**!", icon=EMOJI[tebakan])
 
     with kanan:
         with st.container(border=True, key="kartu_krem_hasil"):
@@ -69,7 +80,9 @@ def tunggal(kode: str) -> None:
                 return
             proba = hasil["proba"]
             kelas = max(proba, key=proba.get)
-            kartu_hasil(f"Ditebak oleh {nama_model}", kelas, proba[kelas])
+            if hasil.get("asing"):
+                st.error(PESAN_ASING, icon=":material/warning:")
+            kartu_hasil(f"Ditebak oleh {nama_model}", kelas, proba[kelas], asing=hasil.get("asing", False))
             status_label(hasil["label"], kelas)
             st.markdown("**Lima kemungkinan teratas**")
             grafik_probabilitas(proba, key="grafik_tunggal", alt=f"Probabilitas tiap kelas, tertinggi {NAMA[kelas]} {proba[kelas]:.1%}", jumlah=5)
@@ -108,12 +121,13 @@ def _gradcam_dan_pendapat(kode: str, gambar: Image.Image, kelas: str) -> None:
 
 
 # ---------- batch test ----------
-def _jalankan_batch(kode: str, berkas: list[tuple[str, Image.Image]], label: list) -> None:
+def _jalankan_batch(kode: str, berkas: list[tuple[str, Image.Image]], label: list, cek_asing: bool) -> None:
     proba = prediksi_banyak(kode, [g for _, g in berkas])
     hasil = pd.DataFrame({"File": [n for n, _ in berkas]})
     hasil["Prediksi"] = proba.idxmax(axis=1)
     hasil["Keyakinan"] = proba.max(axis=1)
     hasil["Label asli"] = label
+    hasil["Bukan citra satelit"] = bukan_satelit([g for _, g in berkas]) if cek_asing else False
     for k in KELAS:
         hasil[f"P({k})"] = proba[k]
     st.session_state.hasil_batch = {"kode": kode, "tabel": hasil, "uri": [gambar_uri(g, 96) for _, g in berkas]}
@@ -158,7 +172,7 @@ def batch(kode: str) -> None:
             width="stretch",
             disabled=not berkas,
             on_click=_jalankan_batch,
-            args=(kode, berkas, label),
+            args=(kode, berkas, label, sumber == "unggah"),
         )
 
     hasil = st.session_state.get("hasil_batch")
@@ -180,6 +194,16 @@ def _tampil_batch(tabel: pd.DataFrame, uri: list[str], nama_model: str) -> None:
             st.metric("Akurasi", persen(benar / len(tabel), 1), f"{benar} benar, {len(tabel) - benar} meleset", delta_color="off", delta_arrow="off", border=True)
         else:
             st.metric("Akurasi", "–", "label asli tidak diketahui", delta_color="off", delta_arrow="off", border=True)
+    asing = tabel.get("Bukan citra satelit", pd.Series(False, index=tabel.index)).astype(bool)
+    if asing.any():
+        nama = ", ".join(f"`{n}`" for n in tabel.loc[asing, "File"].head(10))
+        lebih = f" dan {int(asing.sum()) - 10} lainnya" if asing.sum() > 10 else ""
+        st.error(
+            f"**{int(asing.sum())} dari {len(tabel)} gambar sepertinya bukan citra satelit:** {nama}{lebih}. "
+            "Gambar-gambar ini tidak mirip citra EuroSAT, jadi tebakannya tidak bisa dipercaya. "
+            "Di galeri, gambar tersebut diberi tanda **⚠ bukan citra satelit?**",
+            icon=":material/warning:",
+        )
 
     kiri, kanan = st.columns([1, 1.25], gap="large")
     with kiri.container(border=True, height="stretch", key="kartu_batch_dist"):
@@ -206,8 +230,9 @@ def _tampil_batch(tabel: pd.DataFrame, uri: list[str], nama_model: str) -> None:
             disabled=not ada_label,
         )
         item = [
-            {"uri": u, "nama": r["File"], "prediksi": r["Prediksi"], "keyakinan": r["Keyakinan"], "label": r["Label asli"] if pd.notna(r["Label asli"]) else None}
-            for (_, r), u in zip(tabel.iterrows(), uri)
+            {"uri": u, "nama": r["File"], "prediksi": r["Prediksi"], "keyakinan": r["Keyakinan"],
+             "label": r["Label asli"] if pd.notna(r["Label asli"]) else None, "asing": a}
+            for (_, r), u, a in zip(tabel.iterrows(), uri, asing)
         ]
         if urut == "meleset":
             item = [it for it in item if it["label"] and it["label"] != it["prediksi"]]
