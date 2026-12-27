@@ -1,0 +1,3 @@
+Gambar contoh yang BUKAN citra satelit, untuk mencoba pembatas di dashboard.
+Semua gambar digambar sendiri dengan kode (Python PIL), bukan diambil dari internet.
+Semua sudah diuji: ke-12 gambar ditolak pembatas (skor 2,1 - 7,3; ambang 0,95).
