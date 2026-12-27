@@ -44,6 +44,7 @@
   - [4.3 Kurva Akurasi dan Loss](#43-kurva-akurasi-dan-loss)
 - [5. Performa per Kelas](#5-performa-per-kelas)
   - [5.1 F1-Score per kelas untuk keempat model](#51-f1-score-per-kelas-untuk-keempat-model)
+  - [5.2 Persentase benar dan salah tiap kelas](#52-persentase-benar-dan-salah-tiap-kelas)
 - [6. Analisis Kesalahan](#6-analisis-kesalahan)
   - [6.1 Ringkasan kesalahan tiap model](#61-ringkasan-kesalahan-tiap-model)
   - [6.2 EffNet-Aug (model terbaik): pola kesalahan](#62-effnet-aug-model-terbaik-pola-kesalahan)
@@ -392,6 +393,33 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 - **Kelas tersulit:** PermanentCrop, terendah di semua model (0,9319 → 0,9601). Kenaikan terbesar juga terjadi di kelas ini (+2,8 poin dari CNN-Ori ke EffNet-Aug).
 - **Industrial** dan **Residential** paling bagus di EffNet-Ori. Selisihnya dengan EffNet-Aug sangat tipis (< 0,006).
 
+### 5.2 Persentase benar dan salah tiap kelas
+
+Persentase benar = jumlah citra test suatu kelas yang ditebak benar dibagi jumlah citra test kelas itu (sama dengan *recall*). Sisanya adalah persentase salah.
+
+![Persentase benar dan salah tiap kelas](outputs/benar_salah_per_kelas.png)
+
+*Sumbu dimulai dari 85% supaya bagian merah (salah) terlihat jelas.*
+
+| Kelas | CNN-Ori | CNN-Aug | EffNet-Ori | EffNet-Aug |
+|---|---|---|---|---|
+| AnnualCrop | 96,22% / 3,78% | **97,78% / 2,22%** | 96,44% / 3,56% | 96,89% / 3,11% |
+| Forest | 99,56% / 0,44% | **99,78% / 0,22%** | 98,89% / 1,11% | 99,56% / 0,44% |
+| HerbaceousVegetation | 96,89% / 3,11% | 96,22% / 3,78% | 97,78% / 2,22% | **98,22% / 1,78%** |
+| Highway | 96,27% / 3,73% | **98,40% / 1,60%** | 97,60% / 2,40% | 97,60% / 2,40% |
+| Industrial | 97,33% / 2,67% | 97,60% / 2,40% | **100,00% / 0,00%** | 98,93% / 1,07% |
+| Pasture | 96,33% / 3,67% | 95,33% / 4,67% | 94,33% / 5,67% | **97,00% / 3,00%** |
+| PermanentCrop | 93,07% / 6,93% | 95,47% / 4,53% | 94,93% / 5,07% | **96,27% / 3,73%** |
+| Residential | 98,44% / 1,56% | 98,89% / 1,11% | 98,89% / 1,11% | **99,56% / 0,44%** |
+| River | 94,93% / 5,07% | 96,80% / 3,20% | 97,07% / 2,93% | **97,60% / 2,40%** |
+| SeaLake | 99,02% / 0,98% | 99,27% / 0,73% | **99,51% / 0,49%** | **99,51% / 0,49%** |
+
+*Format: benar / salah. Nilai tebal = persentase benar tertinggi di baris tersebut.*
+
+- **Paling sering salah:** PermanentCrop di CNN-Ori (6,93% salah) dan Pasture di EffNet-Ori (5,67% salah).
+- **Paling jarang salah:** Industrial di EffNet-Ori (0% salah, semua 375 citra benar) dan Forest di CNN-Aug (0,22%).
+- Di **EffNet-Aug**, tidak ada kelas yang salahnya lebih dari 3,73%.
+
 ---
 
 ## 6. Analisis Kesalahan
@@ -419,7 +447,41 @@ Keempat model masuk kategori **good fit**: akurasi train di atas 90% dan gap tra
 | Industrial | Residential | 4 | Sama-sama bangunan padat |
 | Highway | River | 4 | Kebalikan dari River → Highway |
 
-#### 6.2.1 Contoh salah prediksi
+#### 6.2.1 Confusion matrix dalam persen
+
+Setiap baris berjumlah 100%. Angka di diagonal = persentase benar, angka di luar diagonal = persentase citra kelas itu yang tertukar ke kelas lain.
+
+![Confusion matrix persen](outputs/confusion_matrix_persen.png)
+
+#### 6.2.2 Ke mana kesalahan tiap kelas (EffNet-Aug)
+
+| Kelas aktual | Salah | Paling sering ditebak | Jumlah | Porsi dari kesalahan kelas ini |
+|---|---:|---|---:|---:|
+| AnnualCrop | 14 | PermanentCrop | 10 | 71,4% |
+| Forest | 2 | HerbaceousVegetation | 1 | 50,0% |
+| HerbaceousVegetation | 8 | PermanentCrop | 5 | 62,5% |
+| Highway | 9 | River | 4 | 44,4% |
+| Industrial | 4 | Residential | 4 | 100,0% |
+| Pasture | 9 | HerbaceousVegetation | 7 | 77,8% |
+| PermanentCrop | 14 | HerbaceousVegetation | 9 | 64,3% |
+| Residential | 2 | Industrial | 2 | 100,0% |
+| River | 9 | Highway | 7 | 77,8% |
+| SeaLake | 2 | HerbaceousVegetation | 1 | 50,0% |
+
+Contoh cara membaca: AnnualCrop salah 14 kali, dan 10 di antaranya (71,4%) ditebak sebagai PermanentCrop. Industrial dan Residential hanya tertukar satu sama lain (100%), karena keduanya sama-sama bangunan.
+
+#### 6.2.3 Tingkat keyakinan saat salah tebak
+
+| Keyakinan saat salah | CNN-Ori | CNN-Aug | EffNet-Ori | EffNet-Aug |
+|---|---:|---:|---:|---:|
+| Rendah (< 60%) | 21 (16,9%) | 11 (11,7%) | 16 (17,0%) | 8 (11,0%) |
+| Sedang (60–80%) | 25 (20,2%) | 20 (21,3%) | 22 (23,4%) | 11 (15,1%) |
+| Tinggi (≥ 80%) | 78 (62,9%) | 63 (67,0%) | 56 (59,6%) | 54 (74,0%) |
+| **Total salah** | **124** | **94** | **94** | **73** |
+
+Sebagian besar kesalahan terjadi saat model **yakin** (≥ 80%). Artinya keyakinan tinggi tidak menjamin tebakan benar, terutama pada kelompok vegetasi yang memang mirip. Kesalahan dengan keyakinan rendah (< 60%) bisa dijadikan tanda bahwa citra perlu dicek manual. Di dashboard, kasus ini ditandai dengan reaksi "Hmm, agak ragu...".
+
+#### 6.2.4 Contoh salah prediksi
 
 ![Contoh salah prediksi](outputs/contoh_salah_prediksi.png)
 
